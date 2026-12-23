@@ -1,0 +1,45 @@
+{
+  "appId": "tn.zitouni.stockpda",
+  "productName": "ZitouniPDA",
+  "copyright": "Copyright © 2026 Ste Zitouni Frères de commerce",
+  "extraMetadata": {
+    "main": "electron/main.cjs"
+  },
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "dist/**/*",
+    "!dist/*.zip",
+    "electron/**/*",
+    "build/icon.ico",
+    "package.json"
+  ],
+  "asar": true,
+  "win": {
+    "icon": "build/icon.ico",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "ZitouniPDA",
+    "artifactName": "ZitouniPDA-Setup-${version}.exe",
+    "language": "1036"
+  },
+  "portable": {
+    "artifactName": "ZitouniPDA-Portable-${version}.exe"
+  }
+}
